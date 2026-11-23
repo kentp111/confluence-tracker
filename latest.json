@@ -1,70 +1,81 @@
 {
  "kind": "scene",
- "title": "The Guild Yard",
+ "title": "The Second House",
  "grid": [
-  4,
-  2
+  3,
+  3
  ],
  "zones": [
   {
-   "id": "gate",
-   "name": "The Water Gate",
+   "id": "door",
+   "name": "The Fallen Door",
    "at": [
     0,
-    0
+    2
    ],
    "span": [
     1,
-    2
+    1
    ],
-   "terrain": "canal steps, a flat boat tied up — three crates already aboard"
+   "terrain": "a course of stone across the way in — DC 12 Athletics to clear, or climb"
   },
   {
-   "id": "yard",
-   "name": "The Yard",
+   "id": "hall",
+   "name": "The Silt Hall",
    "at": [
-    1,
+    0,
     0
    ],
    "span": [
     2,
     2
    ],
-   "terrain": "wet cobbles, a cart, the eleven crates"
+   "terrain": "ankle-deep silt — difficult terrain"
   },
   {
-   "id": "stair",
-   "name": "The Outside Stair",
+   "id": "niches",
+   "name": "The Wall-Niches",
    "at": [
-    3,
+    2,
     0
    ],
    "span": [
     1,
-    1
+    2
    ],
-   "terrain": "iron steps up to the yard clerk's door"
+   "terrain": "two dozen sockets, all stripped; two bodies still folded in, facing out"
   },
   {
-   "id": "office",
-   "name": "The Yard Clerk's Office",
+   "id": "hole",
+   "name": "The Hole",
    "at": [
-    3,
-    1
+    2,
+    2
    ],
    "span": [
     1,
     1
    ],
-   "terrain": "the release order on the board; Pell at the desk"
+   "terrain": "a hole in the floor into black water"
   }
  ],
  "enemies": [
   {
-   "name": "Salvage Bravo",
-   "count": 3,
-   "hp": 22,
-   "zone": "yard"
+   "name": "Skeleton",
+   "count": 2,
+   "hp": 13,
+   "zone": "hall"
+  },
+  {
+   "name": "Zombie",
+   "count": 2,
+   "hp": 15,
+   "zone": "niches"
+  },
+  {
+   "name": "Ghoul",
+   "count": 1,
+   "hp": 22
   }
  ],
  "pcs": [
@@ -74,5 +85,5 @@
   "Aelrith",
   "Hoot"
  ],
- "sent": "2026-11-23T03:21:00+00:00"
+ "sent": "2026-11-23T03:50:28+00:00"
 }
