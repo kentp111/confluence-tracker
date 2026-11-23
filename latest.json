@@ -1,77 +1,6 @@
 {
  "kind": "scene",
- "title": "The Yard-Wall",
- "grid": [
-  4,
-  3
- ],
- "zones": [
-  {
-   "id": "wall",
-   "name": "The Wall-Stone",
-   "at": [
-    0,
-    0
-   ],
-   "span": [
-    2,
-    1
-   ],
-   "terrain": "the roll of the ground, still in its socket — the reader stands here"
-  },
-  {
-   "id": "yard",
-   "name": "The Vault-Yard",
-   "at": [
-    0,
-    1
-   ],
-   "span": [
-    3,
-    2
-   ],
-   "terrain": "broken flags — knee-deep at the wall end, ankle-deep at the stair end"
-  },
-  {
-   "id": "pump",
-   "name": "The Pump",
-   "at": [
-    2,
-    0
-   ],
-   "span": [
-    1,
-    1
-   ],
-   "terrain": "Sath's hand-pump and sluice board — DC 13 Athletics"
-  },
-  {
-   "id": "winch",
-   "name": "The Winch Frame",
-   "at": [
-    3,
-    0
-   ],
-   "span": [
-    1,
-    1
-   ],
-   "terrain": "timber A-frame, climbable, rope and blocks"
-  },
-  {
-   "id": "stair",
-   "name": "The Sunken Stair",
-   "at": [
-    3,
-    1
-   ],
-   "span": [
-    1,
-    2
-   ],
-   "terrain": "black water going down — the risen come up here"
-  }
- ],
+ "mode": "add",
  "enemies": [
   {
    "name": "Zombie",
@@ -80,18 +9,11 @@
    "zone": "stair"
   },
   {
-   "name": "Skeleton",
+   "name": "Ghoul",
    "count": 2,
-   "hp": 13,
+   "hp": 22,
    "zone": "stair"
   }
  ],
- "pcs": [
-  "Brogga Kalder",
-  "Brann Kalder",
-  "Nova Vask",
-  "Aelrith",
-  "Hoot"
- ],
- "sent": "2026-11-23T00:49:10+00:00"
+ "sent": "2026-11-23T01:21:18+00:00"
 }
