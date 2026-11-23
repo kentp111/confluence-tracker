@@ -1,19 +1,78 @@
 {
  "kind": "scene",
- "mode": "add",
- "enemies": [
+ "title": "The Guild Yard",
+ "grid": [
+  4,
+  2
+ ],
+ "zones": [
   {
-   "name": "Zombie",
-   "count": 2,
-   "hp": 15,
-   "zone": "stair"
+   "id": "gate",
+   "name": "The Water Gate",
+   "at": [
+    0,
+    0
+   ],
+   "span": [
+    1,
+    2
+   ],
+   "terrain": "canal steps, a flat boat tied up — three crates already aboard"
   },
   {
-   "name": "Ghoul",
-   "count": 2,
-   "hp": 22,
-   "zone": "stair"
+   "id": "yard",
+   "name": "The Yard",
+   "at": [
+    1,
+    0
+   ],
+   "span": [
+    2,
+    2
+   ],
+   "terrain": "wet cobbles, a cart, the eleven crates"
+  },
+  {
+   "id": "stair",
+   "name": "The Outside Stair",
+   "at": [
+    3,
+    0
+   ],
+   "span": [
+    1,
+    1
+   ],
+   "terrain": "iron steps up to the yard clerk's door"
+  },
+  {
+   "id": "office",
+   "name": "The Yard Clerk's Office",
+   "at": [
+    3,
+    1
+   ],
+   "span": [
+    1,
+    1
+   ],
+   "terrain": "the release order on the board; Pell at the desk"
   }
  ],
- "sent": "2026-11-23T01:21:18+00:00"
+ "enemies": [
+  {
+   "name": "Salvage Bravo",
+   "count": 3,
+   "hp": 22,
+   "zone": "yard"
+  }
+ ],
+ "pcs": [
+  "Brogga Kalder",
+  "Brann Kalder",
+  "Nova Vask",
+  "Aelrith",
+  "Hoot"
+ ],
+ "sent": "2026-11-23T03:21:00+00:00"
 }
