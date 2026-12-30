@@ -1,89 +1,211 @@
 {
- "kind": "scene",
- "title": "The Second House",
- "grid": [
-  3,
-  3
- ],
- "zones": [
+ "kind": "tracker",
+ "v": 1,
+ "characters": [
   {
-   "id": "door",
-   "name": "The Fallen Door",
-   "at": [
-    0,
-    2
-   ],
-   "span": [
-    1,
-    1
-   ],
-   "terrain": "a course of stone across the way in — DC 12 Athletics to clear, or climb"
+   "name": "Brogga Kalder",
+   "ac": 15,
+   "maxHp": 49,
+   "curHp": 49,
+   "tempHp": 0,
+   "hd": {
+    "die": "d12",
+    "max": 4,
+    "used": 0,
+    "conMod": 3
+   },
+   "exhaustion": 0,
+   "inspiration": false,
+   "death": {
+    "succ": 0,
+    "fail": 0
+   },
+   "notes": "Concentration: —",
+   "resources": [
+    {
+     "name": "Rage",
+     "max": 3,
+     "used": 0,
+     "reset": "long",
+     "shortReturn": 1,
+     "hint": "short rest returns one use"
+    },
+    {
+     "name": "Stonecunning",
+     "max": 2,
+     "used": 0,
+     "reset": "long"
+    },
+    {
+     "name": "Healer's kit",
+     "max": 10,
+     "used": 0,
+     "reset": "none",
+     "hint": "restocked in the fiction, not by resting"
+    }
+   ]
   },
   {
-   "id": "hall",
-   "name": "The Silt Hall",
-   "at": [
-    0,
-    0
-   ],
-   "span": [
-    2,
-    2
-   ],
-   "terrain": "ankle-deep silt — difficult terrain"
+   "name": "Brann Kalder",
+   "ac": 18,
+   "maxHp": 35,
+   "curHp": 35,
+   "tempHp": 0,
+   "hd": {
+    "die": "d8",
+    "max": 4,
+    "used": 0,
+    "conMod": 2
+   },
+   "exhaustion": 0,
+   "inspiration": true,
+   "death": {
+    "succ": 0,
+    "fail": 0
+   },
+   "notes": "Concentration: — · 2 Potions of Healing",
+   "resources": [
+    {
+     "name": "Slots · 1st",
+     "max": 4,
+     "used": 0,
+     "reset": "long"
+    },
+    {
+     "name": "Slots · 2nd",
+     "max": 3,
+     "used": 0,
+     "reset": "long"
+    },
+    {
+     "name": "Channel Divinity",
+     "max": 2,
+     "used": 0,
+     "reset": "long",
+     "shortReturn": 1,
+     "hint": "short rest returns one use"
+    },
+    {
+     "name": "War Priest",
+     "max": 4,
+     "used": 0,
+     "reset": "short"
+    },
+    {
+     "name": "Healing Word · free",
+     "max": 1,
+     "used": 0,
+     "reset": "long",
+     "hint": "Magic Initiate's daily free cast"
+    },
+    {
+     "name": "Stonecunning",
+     "max": 2,
+     "used": 0,
+     "reset": "long"
+    }
+   ]
   },
   {
-   "id": "niches",
-   "name": "The Wall-Niches",
-   "at": [
-    2,
-    0
-   ],
-   "span": [
-    1,
-    2
-   ],
-   "terrain": "two dozen sockets, all stripped; two bodies still folded in, facing out"
+   "name": "Nova Vask",
+   "ac": 14,
+   "maxHp": 31,
+   "curHp": 31,
+   "tempHp": 0,
+   "hd": {
+    "die": "d8",
+    "max": 4,
+    "used": 0,
+    "conMod": 2
+   },
+   "exhaustion": 0,
+   "inspiration": true,
+   "death": {
+    "succ": 0,
+    "fail": 0
+   },
+   "notes": "Concentration: —",
+   "resources": [
+    {
+     "name": "Pact slots · 2nd",
+     "max": 2,
+     "used": 0,
+     "reset": "short",
+     "hint": "both cast at 2nd level"
+    },
+    {
+     "name": "Magical Cunning",
+     "max": 1,
+     "used": 0,
+     "reset": "long",
+     "hint": "1-minute rite, one slot back"
+    },
+    {
+     "name": "Hellish Rebuke · free",
+     "max": 1,
+     "used": 0,
+     "reset": "long",
+     "hint": "Infernal Legacy"
+    }
+   ]
   },
   {
-   "id": "hole",
-   "name": "The Hole",
-   "at": [
-    2,
-    2
-   ],
-   "span": [
-    1,
-    1
-   ],
-   "terrain": "a hole in the floor into black water"
+   "name": "Aelrith",
+   "ac": 12,
+   "altAc": 15,
+   "altLabel": "Mage Armor",
+   "acAlt": true,
+   "maxHp": 26,
+   "curHp": 26,
+   "tempHp": 0,
+   "hd": {
+    "die": "d6",
+    "max": 4,
+    "used": 0,
+    "conMod": 2
+   },
+   "exhaustion": 0,
+   "inspiration": true,
+   "death": {
+    "succ": 0,
+    "fail": 0
+   },
+   "notes": "Concentration: —",
+   "resources": [
+    {
+     "name": "Slots · 1st",
+     "max": 4,
+     "used": 0,
+     "reset": "long"
+    },
+    {
+     "name": "Slots · 2nd",
+     "max": 3,
+     "used": 0,
+     "reset": "long"
+    },
+    {
+     "name": "Mage Armor · free",
+     "max": 1,
+     "used": 1,
+     "reset": "long"
+    },
+    {
+     "name": "Detect Magic · free",
+     "max": 1,
+     "used": 0,
+     "reset": "long",
+     "hint": "High Elf lineage"
+    },
+    {
+     "name": "Arcane Recovery",
+     "max": 1,
+     "used": 0,
+     "reset": "long",
+     "hint": "spent on a short rest, returns on a long one"
+    }
+   ]
   }
  ],
- "enemies": [
-  {
-   "name": "Skeleton",
-   "count": 2,
-   "hp": 13,
-   "zone": "hall"
-  },
-  {
-   "name": "Zombie",
-   "count": 2,
-   "hp": 15,
-   "zone": "niches"
-  },
-  {
-   "name": "Ghoul",
-   "count": 1,
-   "hp": 22
-  }
- ],
- "pcs": [
-  "Brogga Kalder",
-  "Brann Kalder",
-  "Nova Vask",
-  "Aelrith",
-  "Hoot"
- ],
- "sent": "2026-11-23T03:50:28+00:00"
+ "sent": "2026-12-30T02:13:45+00:00"
 }
