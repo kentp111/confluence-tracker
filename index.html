@@ -127,6 +127,8 @@
   .ac-box input { width: 2.6rem; text-align: center; font-weight: 650; }
   .ac-alt { font-size: 0.66rem; padding: 0.15rem 0.35rem; border-radius: 5px; }
   .ac-alt.on { border-color: var(--blue); color: var(--blue); }
+  .aid-btn { font-size: 0.66rem; padding: 0.15rem 0.35rem; border-radius: 5px; }
+  .aid-btn.on { border-color: var(--blue); color: var(--blue); }
 
   .card-body { padding: 0.45rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
@@ -434,7 +436,7 @@
   function pc(name, ac, altAc, altLabel, maxHp, die, hdMax, conMod, resources) {
     return {
       id: uid(), name, ac, altAc: altAc||null, altLabel: altLabel||"", acAlt: false,
-      maxHp, curHp: maxHp, tempHp: 0,
+      maxHp, curHp: maxHp, tempHp: 0, aid: 0,
       hd: { die, max: hdMax, used: 0, conMod },
       exhaustion: 0, inspiration: false, death: { succ:0, fail:0 },
       notes: "Concentration: —",
@@ -483,6 +485,7 @@
         altAc: (c.altAc === null || c.altAc === undefined) ? null : num(c.altAc, null),
         altLabel: c.altLabel || "", acAlt: !!c.acAlt,
         maxHp: num(c.maxHp, 1), curHp: num(c.curHp, num(c.maxHp, 1)), tempHp: num(c.tempHp, 0),
+        aid: Math.max(0, num(c.aid, 0)),
         hd: { die: (c.hd && c.hd.die) || "d8", max: num(c.hd && c.hd.max, 1),
               used: num(c.hd && c.hd.used, 0), conMod: num(c.hd && c.hd.conMod, 0) },
         exhaustion: num(c.exhaustion, 0), inspiration: !!c.inspiration,
@@ -635,7 +638,15 @@
       else if (r.shortReturn > 0) r.used = Math.max(0, r.used - r.shortReturn);
     });
   }
+  // Aid raises the maximum and the current hit points; it is not temporary HP.
+  // maxHp always stays the sheet's own number, and `aid` is what sits on top of it.
+  function hpMax(c) { return c.maxHp + (c.aid || 0); }
+  function toggleAid(c) {
+    if (c.aid > 0) { c.aid = 0; c.curHp = Math.min(c.curHp, c.maxHp); }
+    else { c.aid = 5; c.curHp += 5; }
+  }
   function longRest(c) {
+    c.aid = 0;
     c.curHp = c.maxHp; c.tempHp = 0;
     c.resources.forEach(r => { if (r.reset === "short" || r.reset === "long") r.used = 0; });
     c.death = { succ:0, fail:0 };
@@ -653,7 +664,7 @@
   }
 
   function charCard(c) {
-    const ratio = c.maxHp > 0 ? c.curHp / c.maxHp : 0;
+    const ratio = hpMax(c) > 0 ? c.curHp / hpMax(c) : 0;
     const card = el("div", "card" + (c.curHp <= 0 ? " down" : (ratio <= 0.5 ? " bloodied" : "")));
 
     const head = el("div", "card-head");
@@ -687,7 +698,7 @@
     const hp = el("div", "hp-block");
     const big = el("div", "hp-big");
     const cur = el("span", "cur " + (c.curHp <= 0 ? "down" : (ratio <= 0.5 ? "bloodied" : "ok")), String(c.curHp));
-    big.append(cur, el("span","sep","/"), el("span","max",String(c.maxHp)));
+    big.append(cur, el("span","sep","/"), el("span","max",String(hpMax(c))));
     const ctl = el("div", "hp-ctl");
     const amt = el("input"); amt.type = "number"; amt.placeholder = "0"; amt.title = "Amount";
     const bd = el("button","btn-dmg","Damage"), bh = el("button","btn-heal","Heal");
@@ -696,7 +707,7 @@
       if (sign < 0) {
         if (c.tempHp > 0) { const u = Math.min(c.tempHp, n); c.tempHp -= u; n -= u; }
         c.curHp = Math.max(0, c.curHp - n);
-      } else c.curHp = Math.min(c.maxHp, c.curHp + n);
+      } else c.curHp = Math.min(hpMax(c), c.curHp + n);
       amt.value = ""; saveAll(); renderTracker();
     }
     bd.addEventListener("click", () => apply(-1));
@@ -709,7 +720,13 @@
     tI.addEventListener("input", () => { c.tempHp = Math.max(0, num(tI.value, 0)); });
     tI.addEventListener("change", () => { saveAll(); renderTracker(); });
     temp.append(el("span","l","TEMP"), tI);
-    hp.append(big, ctl, temp);
+    const aid = el("button", "aid-btn" + (c.aid > 0 ? " on" : ""), "Aid +" + (c.aid || 5));
+    aid.title = c.aid > 0
+      ? "Aid is on: the maximum is " + c.aid + " higher (tap when it ends)"
+      : "Aid: +5 to maximum and current hit points (tap when it is cast)";
+    aid.setAttribute("aria-pressed", String(c.aid > 0));
+    aid.addEventListener("click", () => { toggleAid(c); saveAll(); renderTracker(); });
+    hp.append(big, ctl, temp, aid);
     body.appendChild(hp);
 
     // death saves surface themselves when they matter
